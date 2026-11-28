@@ -33,6 +33,11 @@
           pkgs.ffmpeg
           pkgs.android-tools
           pkgs.bat
+          pkgs.devenv
+          pkgs.fd
+          pkgs.jq
+          pkgs.ripgrep
+          pkgs.tack
 
           selfpkgs.git
           selfpkgs.neovim
