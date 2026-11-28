@@ -19,7 +19,7 @@
         cmake
         kubectl
         k9s
-        helm
+        kubernetes-helm
         nodejs
         docker-compose
         awscli2
