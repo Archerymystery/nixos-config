@@ -3,10 +3,10 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.myNoctalia = inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
+      packages.myNoctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
         inherit pkgs;
         #todo rewrite into nix
-        settings = (builtins.fromJSON (builtins.readFile ./noctalia.json)).settings;
+        settings = builtins.fromTOML (builtins.readFile ./noctalia-config.toml);
       };
     };
 }
