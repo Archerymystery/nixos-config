@@ -3,6 +3,14 @@
     { lib, ... }:
     {
       vim = {
+        luaConfigRC.csharp-format = lib.nvim.dag.entryAnywhere ''
+          vim.api.nvim_create_autocmd("BufWritePre", {
+            pattern = "*.cs",
+            callback = function(args)
+              vim.lsp.buf.format({ bufnr = args.buf, async = false })
+            end,
+          })
+        '';
         lsp = {
           enable = true;
           formatOnSave = true;
@@ -17,19 +25,29 @@
           #       fallbackFlags = [ "-std=c++23" ];
           #     };
           #   };
-          servers.nixd = {
-            settings = {
-              nixd = {
-                nixpkgs = {
-                  expr = "import <nixpkgs> { }";
-                };
-                formatting = {
-                  command = [ "nixfmt" ];
+          servers = {
+            nixd = {
+              settings = {
+                nixd = {
+                  nixpkgs = {
+                    expr = "import <nixpkgs> { }";
+                  };
+                  formatting = {
+                    command = [ "nixfmt" ];
+                  };
                 };
               };
             };
+            csharp_ls.cmd = lib.mkForce [
+              "csharp-ls"
+              "--features"
+              "razor-support"
+              "--features"
+              "metadata-uris"
+            ];
           };
         };
+
         autocmds = [
           {
             event = [ "BufWritePre" ];
@@ -107,7 +125,18 @@
 
           make = {
             enable = true;
+          };
 
+          csharp = {
+            enable = true;
+            lsp = {
+              enable = true;
+              servers = [ "csharp_ls" ];
+            };
+            format = {
+              enable = false;
+              # type = [ "csharpier" ];
+            };
           };
         };
       };
