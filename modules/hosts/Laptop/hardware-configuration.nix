@@ -24,7 +24,10 @@
       ];
       boot.initrd.kernelModules = [ ];
       boot.loader.systemd-boot.enable = false;
+      boot.kernelModules = [ "v4l2loopback" ];
+      boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
 
+      security.polkit.enable = true;
       boot.loader.grub = {
         enable = true;
         device = "nodev";
@@ -32,13 +35,26 @@
         useOSProber = false;
       };
       boot.loader.efi.canTouchEfiVariables = true;
+
       fileSystems."/" = {
-        device = "/dev/disk/by-uuid/8fd20c87-c601-4af4-9251-a105dc039613";
-        fsType = "ext4";
+        device = "/dev/disk/by-uuid/b2f25306-527c-431a-98f6-be7612508c1a";
+        fsType = "btrfs";
+      };
+
+      fileSystems."/home" = {
+        device = "/dev/disk/by-uuid/b2f25306-527c-431a-98f6-be7612508c1a";
+        fsType = "btrfs";
+        options = [ "subvol=home" ];
+      };
+
+      fileSystems."/nix" = {
+        device = "/dev/disk/by-uuid/b2f25306-527c-431a-98f6-be7612508c1a";
+        fsType = "btrfs";
+        options = [ "subvol=nix" ];
       };
 
       fileSystems."/boot" = {
-        device = "/dev/disk/by-uuid/2E8F-38DE";
+        device = "/dev/disk/by-uuid/C4A1-232A";
         fsType = "vfat";
         options = [
           "fmask=0077"
@@ -46,10 +62,6 @@
         ];
       };
 
-      fileSystems."/home" = {
-        device = "/dev/disk/by-uuid/43445a23-6ab1-4901-969c-c1b004333ae8";
-        fsType = "ext4";
-      };
       fileSystems."/mnt/tera" = {
         device = "/dev/disk/by-uuid/40914f97-8e59-49a9-8559-66cfb6727320";
         fsType = "btrfs";
@@ -64,7 +76,6 @@
           size = 8192;
         }
       ];
-
       # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
       # (the default) this is the recommended approach. When using systemd-networkd it's
       # still possible to use this option, but it's recommended to use it in conjunction
