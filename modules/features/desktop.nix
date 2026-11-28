@@ -9,8 +9,15 @@
       imports = [
         self.nixosModules.tablet
         self.nixosModules.obs
+        self.nixosModules.steam
       ];
-
+      xdg.portal = {
+        enable = true;
+        extraPortals = [
+          pkgs.xdg-desktop-portal-gnome
+          pkgs.xdg-desktop-portal-gtk
+        ];
+      };
       programs.niri.enable = true;
       programs.niri.package = selfpkgs.niri;
 
@@ -28,6 +35,7 @@
         pkgs.rustdesk
         pkgs.google-chrome
         pkgs.thunderbird
+        pkgs.orca-slicer
       ];
 
       fonts.packages = with pkgs; [
