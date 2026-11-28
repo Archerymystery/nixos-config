@@ -7,8 +7,8 @@
 
       programs.nixcord = {
         enable = true;
-        discord.vencord.enable = true;
-
+        discord.vencord.enable = false;
+        discord.equicord.enable = true;
         userPlugins = {
           MessageColors = "github:henmalib/vc-messageColors/144482e0b889b333db6857d2ab6efc6a0d7d2313";
         };
