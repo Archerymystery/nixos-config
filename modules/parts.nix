@@ -1,4 +1,5 @@
 { inputs, ... }:
+
 {
   imports = [
     inputs.wrapper-modules.flakeModules.wrappers
@@ -26,5 +27,8 @@
       "aarch64-darwin"
     ];
 
+    perSystem = { system, ... }: {
+      _module.args.pkgs = inputs.nixpkgs.legacyPackages.${system};
+    };
   };
 }
