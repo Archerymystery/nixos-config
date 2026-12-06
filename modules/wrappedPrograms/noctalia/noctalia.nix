@@ -1,12 +1,32 @@
 { self, inputs, ... }:
 {
   perSystem =
-    { pkgs, ... }:
-    {
-      packages.myNoctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
+    { pkgs, lib, ... }:
+    let
+      rawNoctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
         inherit pkgs;
-        #todo rewrite into nix
-        settings = builtins.fromTOML (builtins.readFile ./noctalia-config.toml);
+        settings = (import ./_noctalia-settings.nix { inherit pkgs; }).settings;
+      };
+    in
+    {
+      packages.myNoctalia = pkgs.symlinkJoin {
+        name = "myNoctalia";
+        paths = [ rawNoctalia ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          for bin in "$out/bin/"*; do
+            if [ -x "$bin" ] && [ ! -d "$bin" ]; then
+              wrapProgram "$bin" --prefix PATH : "${
+                lib.makeBinPath [
+                  pkgs.tack
+                  pkgs.qrencode
+                  pkgs.zenity
+                ]
+              }"
+            fi
+          done
+        '';
+        meta.mainProgram = "noctalia";
       };
     };
 }

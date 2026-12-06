@@ -145,7 +145,7 @@
           "Mod+Shift+9".move-column-to-workspace = 9;
           "Mod+Shift+0".move-column-to-workspace = 10;
 
-          "Mod+S".spawn-sh = "${noctaliaExe} ipc call launcher toggle";
+          "Mod+S".spawn-sh = "${noctaliaExe} msg panel-toggle launcher";
 
           "XF86AudioRaiseVolume".spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+";
           "XF86AudioLowerVolume".spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-";
