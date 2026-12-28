@@ -48,3 +48,6 @@ url = "github:nix-community/home-manager"
 
 [inputs.nvf]
 url = "github:notashelf/nvf"
+
+[inputs.nix-secrets]
+url = "github:unnamed-systems/nix-secrets"

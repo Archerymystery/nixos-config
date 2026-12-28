@@ -17,14 +17,14 @@
           for bin in "$out/bin/"*; do
             if [ -x "$bin" ] && [ ! -d "$bin" ]; then
               wrapProgram "$bin" \
-                --set TACK_NIX_CONF_TOKENS 1 \
-                --prefix PATH : "${
-                  lib.makeBinPath [
-                    pkgs.tack
-                    pkgs.qrencode
-                    pkgs.zenity
-                  ]
-                }"
+               --run 'if [ -r /run/nix-secrets/secrets/github_token ]; then export GITHUB_TOKEN="$(cat /run/nix-secrets/secrets/github_token)"; fi' \
+               --prefix PATH : "${
+                 lib.makeBinPath [
+                   pkgs.tack
+                   pkgs.qrencode
+                   pkgs.zenity
+                 ]
+               }"
             fi
           done
         '';
