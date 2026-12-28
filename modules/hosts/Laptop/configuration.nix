@@ -22,7 +22,10 @@
         self.nixosModules.security
         self.nixosModules.secrets
       ];
-      preferences.secrets.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIER/bxny7cRKq4f1gf+CrGnAvXZd8F9v0nwFLlNCwf76";
+      preferences.secrets = {
+        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIER/bxny7cRKq4f1gf+CrGnAvXZd8F9v0nwFLlNCwf76";
+        storage = self + "/secrets/Laptop";
+      };
       nix.settings.experimental-features = [
         "nix-command"
         "flakes"
