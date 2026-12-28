@@ -24,23 +24,27 @@
           default = self + "/secrets";
           description = "Directory containing the encrypted secrets.";
         };
+        githubToken.enable = lib.mkEnableOption "the GitHub token secret";
       };
 
-      config = {
-        security.nix-secrets = {
-          enable = true;
-          storage = cfg.storage;
-          identityPaths = [ cfg.identityPath ];
-          recipientAliases.me = cfg.publicKey;
-          secrets.github_token = {
+      config = lib.mkMerge [
+        {
+          security.nix-secrets = {
+            enable = true;
+            storage = cfg.storage;
+            identityPaths = [ cfg.identityPath ];
+            recipientAliases.me = cfg.publicKey;
+          };
+        }
+        (lib.mkIf cfg.githubToken.enable {
+          security.nix-secrets.secrets.github_token = {
             recipients = [ "me" ];
             owner = config.preferences.user.name;
           };
-        };
-
-        environment.interactiveShellInit = ''
-          [ -r ${tokenPath} ] && export GITHUB_TOKEN="$(cat ${tokenPath})"
-        '';
-      };
+          programs.fish.interactiveShellInit = ''
+            test -r ${tokenPath}; and set -gx GITHUB_TOKEN (cat ${tokenPath})
+          '';
+        })
+      ];
     };
 }
