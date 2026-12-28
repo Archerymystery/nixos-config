@@ -29,9 +29,6 @@
           pkgs.yazi
           pkgs.nixfmt-tree
           pkgs.wl-clipboard
-          pkgs.scrcpy
-          pkgs.ffmpeg
-          pkgs.android-tools
           pkgs.bat
           pkgs.devenv
           pkgs.fd
