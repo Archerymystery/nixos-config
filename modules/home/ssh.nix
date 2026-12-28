@@ -1,11 +1,13 @@
 { ... }:
 {
   flake.homeModules.ssh =
-    { ... }:
+    { config, ... }:
     {
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
+
+        includes = [ "${config.home.homeDirectory}/.ssh/config.local" ];
 
         matchBlocks = {
           "*" = {
