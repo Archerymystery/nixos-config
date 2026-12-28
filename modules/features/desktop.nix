@@ -18,9 +18,14 @@
           pkgs.xdg-desktop-portal-gtk
         ];
       };
+      programs.ydotool = {
+        enable = true;
+        group = "ydotool";
+      };
+
       programs.niri.enable = true;
       programs.niri.package = selfpkgs.niri;
-
+      services.gvfs.enable = true;
       environment.systemPackages = [
         selfpkgs.terminal
 

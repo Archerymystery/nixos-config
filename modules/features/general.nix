@@ -11,6 +11,8 @@
           "wheel"
           "adbusers"
           "docker"
+          "dialout"
+          "ydotool"
         ];
       };
     };
