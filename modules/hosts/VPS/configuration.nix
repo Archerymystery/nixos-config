@@ -121,7 +121,7 @@
         "flakes"
       ];
       environment.systemPackages = [
-        selfpkgs.environment
+        selfpkgs.environment_vps
       ];
 
       system.stateVersion = "26.11";

@@ -44,5 +44,27 @@
           EDITOR = lib.getExe selfpkgs.neovim;
         };
       };
+      packages.environment_vps = inputs.wrappers.lib.wrapPackage {
+        inherit pkgs;
+        package = selfpkgs.fish;
+        runtimeInputs = [
+          pkgs.tree
+          pkgs.bottom
+          pkgs.yazi
+          pkgs.bat
+          pkgs.fd
+          pkgs.jq
+          pkgs.ripgrep
+          pkgs.tack
+
+          selfpkgs.git
+          selfpkgs.neovim
+
+        ];
+        env = {
+          EDITOR = lib.getExe selfpkgs.neovim;
+        };
+      };
+
     };
 }
