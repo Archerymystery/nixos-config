@@ -105,7 +105,7 @@ in
     { ... }:
     {
       config.settings = base // {
-        format = "[ VPS ](bold white bg:red) $username$hostname $directory $nix_shell$git_branch$git_commit$git_state$git_status$cmd_duration $memory_usage\${custom.disk}\${custom.failed}\n$os$character ";
+        format = "[[VPS]](bold red) $username$hostname $directory $nix_shell$git_branch$git_commit$git_state$git_status$cmd_duration $memory_usage\${custom.disk}\${custom.failed}\n$os$character ";
         hostname = {
           ssh_only = false;
           format = "[@$hostname](bold red)";
@@ -114,20 +114,6 @@ in
           disabled = false;
           threshold = 0;
           format = "[RAM $ram_pct](bold yellow) ";
-        };
-        custom = {
-          disk = {
-            command = "df --output=pcent / | tail -n 1 | tr -d ' '";
-            when = true;
-            shell = [ "sh" ];
-            format = "[DISK $output](bold blue) ";
-          };
-          failed = {
-            command = "systemctl --failed --no-legend --plain | wc -l";
-            when = ''test -n "$(systemctl --failed --no-legend --plain)"'';
-            shell = [ "sh" ];
-            format = "[FAILED $output](bold red) ";
-          };
         };
       };
     };
