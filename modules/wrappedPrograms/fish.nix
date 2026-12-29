@@ -39,7 +39,7 @@
         flags = {
           "-C" = "source ${fishConf_vps}";
         };
-        runtimeInputs = [ pkgs.starship ];
+        runtimeInputs = [ selfpkgs.starship_vps ];
       };
     };
 }
