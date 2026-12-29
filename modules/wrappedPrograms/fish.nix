@@ -29,5 +29,15 @@
           selfpkgs.starship
         ];
       };
+      packages.fish_vps = inputs.wrappers.lib.wrapPackage {
+        inherit pkgs;
+        package = pkgs.fish;
+        flags = {
+          "-C" = "source ${pkgs.writeText "fish-vps" ''
+            ${lib.getExe selfpkgs.starship_vps} init fish | source
+          ''}";
+        };
+        runtimeInputs = [ pkgs.starship ];
+      };
     };
 }

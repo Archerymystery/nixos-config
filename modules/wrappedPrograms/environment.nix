@@ -46,7 +46,7 @@
       };
       packages.environment_vps = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
-        package = selfpkgs.fish;
+        package = selfpkgs.fish_vps;
         runtimeInputs = [
           pkgs.tree
           pkgs.bottom
