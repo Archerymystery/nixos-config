@@ -24,7 +24,7 @@
         enable = true;
         device = "/dev/vda";
       };
-
+      services.qemuGuest.enable = true;
       networking = {
         hostName = "vps";
         networkmanager.enable = true;
