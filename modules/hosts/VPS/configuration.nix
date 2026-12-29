@@ -108,6 +108,7 @@
               insecureSkipVerify = true;
             };
             obsidian.url = "http://192.168.2.145:5984";
+            immich.url = "http://192.168.2.190:2283";
           };
           tcp.minecraft = {
             port = 25565;
