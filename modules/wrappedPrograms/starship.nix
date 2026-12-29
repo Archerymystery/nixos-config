@@ -105,7 +105,7 @@ in
     { ... }:
     {
       config.settings = base // {
-        format = "[[VPS]](bold red) $username$hostname $directory $nix_shell$git_branch$git_commit$git_state$git_status$cmd_duration $memory_usage\${custom.disk}\${custom.failed}\n$os$character ";
+        format = ''[\[VPS\]](bold red) $username$hostname $directory $nix_shell$git_branch$git_commit$git_state$git_status$cmd_duration $memory_usage$line_break$os$character '';
         hostname = {
           ssh_only = false;
           format = "[@$hostname](bold red)";
